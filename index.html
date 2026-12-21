@@ -2,9 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffc98e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1b2a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IM California">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Ironman California prep</title>
-<meta name="claude:search" content="A training calendar and workout tracker for a full-distance triathlon on October 24, 2027, starting January 1. Each day lists swim, bike, run and strength sessions you tick off and log with time, distance, effort and notes, plus week, month, plan and progress views. It looks like a clean sports app under an illustrated river-and-golden-bridge sunrise. Also known as an Ironman training plan, triathlon training log or race prep planner.">
+<meta name="claude:search" content="A training calendar and workout tracker for a full-distance triathlon on October 24, 2027, starting January 1. Each day lists swim, bike, run and strength sessions you tick off and log with time, distance, effort and notes, plus week, month, plan and progress views. It looks like a clean sports app under an illustrated river-and-golden-bridge sunrise, and can be installed to a phone home screen and used offline. Also known as an Ironman training plan, triathlon training log or race prep planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -19,18 +28,18 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bd);overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bd);overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
 h1,h2,h3,h4{font-family:var(--hd);line-height:1.1;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--swim);outline-offset:2px;border-radius:8px}
-.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
 @media(min-width:1180px){.wrap{padding-inline:24px}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:light-dark(#ffc98e,#0d1b2a);min-height:250px}
 .hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start;align-content:space-between;justify-content:space-between;padding-block:26px 22px;min-height:250px}
+.hero .wrap{position:relative;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start;align-content:space-between;justify-content:space-between;padding-block:calc(26px + env(safe-area-inset-top,0px)) 22px;min-height:250px}
 .hero h1{font-size:clamp(30px,5vw,48px);font-weight:800;color:light-dark(#3a1606,#fff4e6);letter-spacing:-.01em}
 .hero .sub{margin:6px 0 0;color:light-dark(#5b2a10,#f3d7bd);font-weight:600;text-shadow:0 0 6px light-dark(#ffe3c4,#13212e),0 0 2px light-dark(#ffe3c4,#13212e)}
 .cd{background:light-dark(#ffffffd9,#0c171dcc);border-radius:18px;padding:14px 18px;display:flex;gap:22px;align-items:center;backdrop-filter:blur(2px)}
@@ -52,7 +61,7 @@ nav.tabs svg{width:20px;height:20px}
  .hero,.hero .wrap{min-height:0}
  .hero{padding-bottom:96px}
  .hero svg.scene{top:auto;height:116px}
- .hero .wrap{padding-block:20px 0;gap:10px}
+ .hero .wrap{padding-block:calc(20px + env(safe-area-inset-top,0px)) 0;gap:10px}
  .hero h1{font-size:32px}
  .cd{background:none;backdrop-filter:none;padding:0;gap:16px}.cd b{font-size:26px;color:light-dark(#3a1606,#fff4e6)}.cd span{color:light-dark(#5b2a10,#f3d7bd)}.cd .sep{background:light-dark(#5b2a1033,#ffffff33)}
 }
@@ -185,7 +194,7 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 .seg button{border:0;background:var(--bg);padding:10px 14px;min-height:44px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 .src{font-size:14px;color:var(--mut)}
 .src a{color:inherit}
@@ -620,7 +629,7 @@ function vProgress(){
 
 function vSettings(){
  const sc=[[.85,'Lighter (−15%)'],[1,'As planned'],[1.1,'More (+10%)']];
- return `<h2>Settings</h2><p class="lead">Your log is saved automatically${db?' to your account':' in this browser'}. Export a backup now and then.</p>
+ return `<h2>Settings</h2><p class="lead">Your log is saved automatically${db?' to your account':' on this device'}. Copy a backup now and then and keep it somewhere safe, like a note or an email to yourself.</p>
  <div class="cols" style="margin-top:0">
  <div><h3>Training volume</h3><p class="mut small">Scales every session except tests and races. Pick lighter if life gets busy or your body needs it.</p><div class="seg" role="group" aria-label="Training volume">${sc.map(([v,l])=>`<button data-scale="${v}" aria-pressed="${SET.scale==v}">${l}</button>`).join('')}</div>
  <h3 style="margin-top:24px">Distance units</h3><div class="seg" role="group" aria-label="Units">${['mi','km'].map(u=>`<button data-units="${u}" aria-pressed="${SET.units===u}">${u==='mi'?'Miles':'Kilometres'}</button>`).join('')}</div><p class="mut small">Swim distances are always in yards.</p></div>
@@ -736,6 +745,11 @@ async function connect(){
  }catch(e){}
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data??{});
+// installed app: offline cache + ask the browser to keep the log
+if(!window.claude && location.protocol==='https:'){
+ try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
+ try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
+}
 }
 </script>
 </body>
